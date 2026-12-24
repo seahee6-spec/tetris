@@ -11,19 +11,19 @@ void gotoxy(int x, int y) {
 void main()
 {
     //gotoxy(0, 0);
-    printf("*");
+    //printf("*");
 
-    Sleep(300);
-    printf("*");
+    //Sleep(300);
+    //printf("*");
 
-    Sleep(300);
-    printf("*");
+    //Sleep(300);
+    //printf("*");
 
-    Sleep(300);
-    printf("*");
+    //Sleep(300);
+    //printf("*");
 
-    Sleep(300);
-    printf("*");
+    //Sleep(300);
+    //printf("*");
 
     //--------------------------------------------
     //for (int i = 0; i < 5; i++)
@@ -31,14 +31,73 @@ void main()
     //    Sleep(300);
     //    printf("\b \b");
     //}
-    for (int j = 0; j < 5; j++)
+    //for (int j = 0; j < 5; j++)
+    //{
+    //    for (int i = 0; i < 2 && i < j + 1; i++)
+    //    {
+    //        Sleep(300);
+    //        printf("\b");
+    //    }
+    //    printf(" ");
+    //}
+    //for (int i = 0; i < 5; i++)
+    //{
+    //    gotoxy(i, 0);
+    //    printf("*");
+    //    Sleep(300);
+    //}
+    //for (int i = 0; i < 5; i++)
+    //{
+    //    gotoxy(4 - i, 0);
+    //    printf(" ");
+    //    Sleep(300);
+    //}
+
+    char block_L[4][4] =
     {
-        for (int i = 0; i < 2 && i < j + 1; i++)
+        { 0,0,0,0 },
+        { 0,1,0,0 },
+        { 0,1,1,1 },
+        { 0,0,0,0 }
+    };
+    for (int k = 0; k < 10; k++)
+    {
+        for (int j = 0; j < 4; j++)
         {
-            Sleep(300);
-            printf("\b");
+            for (int i = 0; i < 4; i++)
+            {
+                if (block_L[j][i] == 1)
+                {
+                    gotoxy(i, j+k);
+                    printf("*");
+                }
+
+                else if (block_L[j][i] == 0)
+                {
+                    gotoxy(i, j+k);
+                    printf("-");
+                }
+            }
         }
-        printf(" ");
+        Sleep(1000);
+        for (int j = 0; j < 4; j++)
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                if (block_L[j][i] == 1)
+                {
+                    gotoxy(i, j+k);
+                    printf(" ");
+                }
+
+                else if (block_L[j][i] == 0)
+                {
+                    gotoxy(i, j+k);
+                    printf(" ");
+                }
+            }
+        }
     }
+    
     while (1);
 }
