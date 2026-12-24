@@ -74,23 +74,6 @@ void make_background()
     }
 }
 
-//void make_background2()
-//{
-//    for (int j = 1; j < 21; j++)
-//    {
-//
-//        for (int i = 1; i < 11; i++)
-//        {
-//            if (background[j][i] == 1)
-//            {
-//                gotoxy(i, j);
-//                setcolor(9, 0);
-//                printf("*");
-//            }
-//        }
-//    }
-//}
-
 
 void make_block(int x, int y)
 {
@@ -202,7 +185,12 @@ void overlap_check(int x, int y)
                 gotoxy(i + x-1, j + y-1);
                 printf("*");
             }
-
+            if (block_L[j][i] == 1 && background[j + y + 1][i + x + 1] == 1)
+            {
+                setcolor(7, 0);
+                gotoxy(i + x + 1, j + y + 1);
+                printf("*");
+            }
         }
     }
 
@@ -280,14 +268,14 @@ void main()
                 overlap_check(x, y);
             }
 
-           // make_background2();
         }
         
         count++;
         Sleep(10);
-        
+       
     }
     gotoxy(1, 25);
     printf("overlap_count = %d", overlap_count);
     
+    //return overlap_count;
 }
