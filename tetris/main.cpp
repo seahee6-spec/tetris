@@ -12,6 +12,33 @@ void gotoxy(int x, int y) {
 //{
 //    printf("haha = %d, %d \n", a, b);
 //}
+
+char background[22][12] =
+{
+    { 1,1,1,1,1,1,1,1,1,1,1,1 },
+    { 1,0,0,0,0,0,0,0,0,0,0,1 },
+    { 1,0,0,0,0,0,0,0,0,0,0,1 },
+    { 1,0,0,0,0,0,0,0,0,0,0,1 },
+    { 1,0,0,0,0,0,0,0,0,0,0,1 },
+    { 1,0,0,0,0,0,0,0,0,0,0,1 },
+    { 1,0,0,0,0,0,0,0,0,0,0,1 },
+    { 1,0,0,0,0,0,0,0,0,0,0,1 },
+    { 1,0,0,0,0,0,0,0,0,0,0,1 },
+    { 1,0,0,0,0,0,0,0,0,0,0,1 },
+    { 1,0,0,0,0,0,0,0,0,0,0,1 },
+    { 1,0,0,0,0,0,0,0,0,0,0,1 },
+    { 1,0,0,0,0,0,0,0,0,0,0,1 },
+    { 1,0,0,0,0,0,0,0,0,0,0,1 },
+    { 1,0,0,0,0,0,0,0,0,0,0,1 },
+    { 1,0,0,0,0,0,0,0,0,0,0,1 },
+    { 1,0,0,0,0,0,0,0,0,0,0,1 },
+    { 1,0,0,0,0,0,0,0,0,0,0,1 },
+    { 1,0,0,0,0,0,0,0,0,0,0,1 },
+    { 1,0,0,0,0,0,0,0,0,0,0,1 },
+    { 1,0,0,0,0,0,0,0,0,0,0,1 },
+    { 1,1,1,1,1,1,1,1,1,1,1,1 },
+};
+
 char block_L[4][4] =
 {
     { 0,0,0,0 },
@@ -19,6 +46,27 @@ char block_L[4][4] =
     { 0,1,1,1 },
     { 0,0,0,0 }
 };
+
+void make_background()
+{
+    for (int j = 0; j < 22; j++)
+    {
+
+        for (int i = 0; i < 12; i++)
+        {
+            if (background[j][i] == 1)
+            {
+                gotoxy(i, j);
+                printf("*");
+            }
+            else if (background[j][i] == 0)
+            {
+                gotoxy(i, j);
+                printf("-");
+            }
+        }
+}
+}
 
 void make_block(int x, int y)
 {
@@ -41,6 +89,50 @@ void make_block(int x, int y)
      }
 }
 
+//void func()
+//gotoxy(0, 0);
+//printf("*");
+//
+//Sleep(300);
+//printf("*");
+//
+//Sleep(300);
+//printf("*");
+//
+//Sleep(300);
+//printf("*");
+//
+//Sleep(300);
+//printf("*");
+//
+//--------------------------------------------
+//for (int i = 0; i < 5; i++)
+//{
+//    Sleep(300);
+//    printf("\b \b");
+//}
+//for (int j = 0; j < 5; j++)
+//{
+//    for (int i = 0; i < 2 && i < j + 1; i++)
+//    {
+//        Sleep(300);
+//        printf("\b");
+//    }
+//    printf(" ");
+//}
+//for (int i = 0; i < 5; i++)
+//{
+//    gotoxy(i, 0);
+//    printf("*");
+//    Sleep(300);
+//}
+//for (int i = 0; i < 5; i++)
+//{
+//    gotoxy(4 - i, 0);
+//    printf(" ");
+//    Sleep(300);
+//}
+
 void delete_block(int x, int y)
 {
     for (int j = 0; j < 4; j++)
@@ -50,73 +142,42 @@ void delete_block(int x, int y)
             if (block_L[j][i] == 1)
             {
                 gotoxy(i+x, j+y);
-                printf(" ");
+                printf("-");
             }
 
             else if (block_L[j][i] == 0)
             {
                 gotoxy(i+x, j+y);
-                printf(" ");
+                printf("-");
             }
         }
     }
 }
 
+int x = 3;
+int y = 1;
+
 void main()
 {
-    //gotoxy(0, 0);
-    //printf("*");
-
-    //Sleep(300);
-    //printf("*");
-
-    //Sleep(300);
-    //printf("*");
-
-    //Sleep(300);
-    //printf("*");
-
-    //Sleep(300);
-    //printf("*");
-
-    //--------------------------------------------
-    //for (int i = 0; i < 5; i++)
+    // -----------------------
+    //func();
+    // -----------------------
+    //for (int i = 0; i < 10; i++)
     //{
-    //    Sleep(300);
-    //    printf("\b \b");
+    //    make_block(0, i);
+    //    Sleep(1000);
+    //    delete_block(0, i);
+    //make_block(x, y);
     //}
-    //for (int j = 0; j < 5; j++)
-    //{
-    //    for (int i = 0; i < 2 && i < j + 1; i++)
-    //    {
-    //        Sleep(300);
-    //        printf("\b");
-    //    }
-    //    printf(" ");
-    //}
-    //for (int i = 0; i < 5; i++)
-    //{
-    //    gotoxy(i, 0);
-    //    printf("*");
-    //    Sleep(300);
-    //}
-    //for (int i = 0; i < 5; i++)
-    //{
-    //    gotoxy(4 - i, 0);
-    //    printf(" ");
-    //    Sleep(300);
-    //}
-    make_block(0, 0);
-    Sleep(1000);
 
-    for (int i = 0; i < 10; i++)
+    make_background();
+    while (1)
     {
-        delete_block(0, i);
-        make_block(0, i + 1);
-        Sleep(700);
-    }
-    //delete_block(0, 0);
-    //make_block(0, 1);
 
-    while (1);
+
+        delete_block(x, y);
+        y++;
+        make_block(x, y);
+        Sleep(1000);
+    }
 }
