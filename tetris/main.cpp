@@ -19,6 +19,13 @@ void setcolor(int text_color, int bg_color)
 //    printf("haha = %d, %d \n", a, b);
 //}
 
+int x = 3;
+int y = 1;
+int overlap_count = 0;
+int rotate = 0;
+int which_block = 0;
+const int block_number_cpunting = 3;
+
 char background[22][12] =
 {
     { 1,1,1,1,1,1,1,1,1,1,1,1 },
@@ -108,7 +115,7 @@ char background_value[22][12] =
 //    { 0,0,0,0 }
 //} };
 //블락종류, 회전, 가로, 세로
-char block[2][4][4][4] =
+char block[3][4][4][4] =
 {
     {
         {
@@ -161,15 +168,36 @@ char block[2][4][4][4] =
             { 0,1,1,0 },
             { 0,0,0,0 }
         }
-    }
+    },
+{
+        {
+            { 0,0,1,0 },
+            { 0,0,1,0 },
+            { 0,0,1,0 },
+            { 0,0,1,0 }
+        },
+        {
+            { 0,0,0,0 },
+            { 0,0,0,0 },
+            { 1,1,1,1 },
+            { 0,0,0,0 }
+        },
+        {
+            { 0,1,0,0 },
+            { 0,1,0,0 },
+            { 0,1,0,0 },
+            { 0,1,0,0 }
+        }
+        ,{
+            { 0,0,0,0 },
+            { 1,1,1,1 },
+            { 0,0,0,0 },
+            { 0,0,0,0 }
+        }
+}
 
 };
 
-int x = 3;
-int y = 1;
-int overlap_count = 0;
-int rotate = 0;
-int which_block = 0;
 
 
 void make_background()
@@ -179,7 +207,7 @@ void make_background()
 
         for (int i = 0; i < 12; i++)
         {
-            if (background[j][i] == 1 || background[j][i] == 2)
+            if (background[j][i] >= 1)
             {
                 if (i > 0 && i < 11 && j>0 && j < 21 && background[j][i] == 1)
                 {
@@ -190,6 +218,12 @@ void make_background()
                 else if (i > 0 && i < 11 && j>0 && j < 21 && background[j][i] == 2)
                 {
                     setcolor(9, 0);
+                    gotoxy(i, j);
+                    printf("*");
+                }
+                else if (i > 0 && i < 11 && j>0 && j < 21 && background[j][i] == 3)
+                {
+                    setcolor(6, 0);
                     gotoxy(i, j);
                     printf("*");
                 }
@@ -216,7 +250,7 @@ void make_background_value()
     {
         for (int i = 0; i < 12; i++)
         {
-            if (background[j][i] == 1 || background[j][i] == 2)
+            if (background[j][i] >= 1 )
                 if (i > 0 && i < 11 && j>0 && j < 21 && background[j][i] == 1)
                 {
                     setcolor(4, 0);
@@ -226,6 +260,12 @@ void make_background_value()
                 else if (i > 0 && i < 11 && j>0 && j < 21 && background[j][i] == 2)
                 {
                     setcolor(9, 0);
+                    gotoxy(i + 15, j);
+                    printf("1");
+                }
+                else if (i > 0 && i < 11 && j>0 && j < 21 && background[j][i] == 3)
+                {
+                    setcolor(6, 0);
                     gotoxy(i + 15, j);
                     printf("1");
                 }
@@ -269,6 +309,17 @@ void make_block(int x, int y)
                 {
                     gotoxy(i + x, j + y);
                     setcolor(9, 0);
+                    printf("*");
+                }
+            }
+
+            else if (which_block == 2)
+            {
+
+                if (block[which_block][rotate][j][i] == 1)
+                {
+                    gotoxy(i + x, j + y);
+                    setcolor(6, 0);
                     printf("*");
                 }
             }
@@ -356,7 +407,7 @@ int overlap_check(int x, int y)
     {
         for (int i = 0; i < 4; i++)
         {
-            if (block[which_block][rotate][j][i] == 1 && (background[j + y][i + x] == 1 || background[j + y][i + x] == 2))
+            if (block[which_block][rotate][j][i] == 1 && (background[j + y][i + x] >= 1 ))
             {
                 overlap_count++;
 
@@ -388,7 +439,7 @@ int overlap_check_rotate(int x, int y)
     {
         for (int i = 0; i < 4; i++)
         {
-            if (block[which_block][rotate_temp][j][i] == 1 && background[j + y][i + x] == 1)
+            if (block[which_block][rotate_temp][j][i] == 1 && background[j + y][i + x] >= 1)
             {
                 overlap_count++;
 
@@ -421,6 +472,10 @@ void insert_block(int x, int y)
                 else if (which_block == 1)
                 {
                     background[j + y][i + x] = 2;
+                }
+                else if (which_block == 2)
+                {
+                    background[j + y][i + x] = 3;
                 }
                 background_value[j + y][i + x] = 1;
             }
@@ -562,7 +617,7 @@ void main()
                 y = 1;
                 rotate = 0;
                 which_block++;
-                if (which_block == 2)
+                if (which_block == block_number_cpunting)
                 {
                     which_block = 0;
                 }
