@@ -24,7 +24,8 @@ int y = 1;
 int overlap_count = 0;
 int rotate = 0;
 int which_block = 0;
-const int block_number_cpunting = 3;
+const int block_number_cpunting = 7;
+char color_array[block_number_cpunting] = {4,9,2,5,6,3,8};
 
 char background[22][12] =
 {
@@ -115,9 +116,9 @@ char background_value[22][12] =
 //    { 0,0,0,0 }
 //} };
 //블락종류, 회전, 가로, 세로
-char block[3][4][4][4] =
+char block[7][4][4][4] =
 {
-    {
+    { //1-ㄴ
         {
             { 0,0,0,0 },
             { 0,1,0,0 },
@@ -143,7 +144,7 @@ char block[3][4][4][4] =
             { 0,0,0,0 }
         }
     },
-    {
+    { //2-ㅁ
         {
             { 0,0,0,0 },
             { 0,1,1,0 },
@@ -169,7 +170,7 @@ char block[3][4][4][4] =
             { 0,0,0,0 }
         }
     },
-{
+    { //3-ㅣ
         {
             { 0,0,1,0 },
             { 0,0,1,0 },
@@ -194,7 +195,111 @@ char block[3][4][4][4] =
             { 0,0,0,0 },
             { 0,0,0,0 }
         }
-}
+    },
+    { //4-ㅗ
+        {
+            { 0,0,0,0 },
+            { 0,0,1,0 },
+            { 0,1,1,1 },
+            { 0,0,0,0 }
+        },
+        {
+            { 0,0,0,0 },
+            { 0,1,0,0 },
+            { 0,1,1,0 },
+            { 0,1,0,0 }
+        },
+        {
+            { 0,0,0,0 },
+            { 1,1,1,0 },
+            { 0,1,0,0 },
+            { 0,0,0,0 }
+        }
+        ,{
+            { 0,0,1,0 },
+            { 0,1,1,0 },
+            { 0,0,1,0 },
+            { 0,0,0,0 }
+        }
+    },
+    { //5-ㄴ 반대
+        {
+            { 0,0,0,0 },
+            { 0,0,0,1 },
+            { 0,1,1,1 },
+            { 0,0,0,0 }
+        },
+        {
+            { 0,0,0,0 },
+            { 0,1,0,0 },
+            { 0,1,0,0 },
+            { 0,1,1,0 }
+        },
+        {
+            { 0,0,0,0 },
+            { 1,1,1,0 },
+            { 1,0,0,0 },
+            { 0,0,0,0 }
+        }
+        ,{
+            { 0,1,1,0 },
+            { 0,0,1,0 },
+            { 0,0,1,0 },
+            { 0,0,0,0 }
+        }
+    },
+    { //6-z
+        {
+            { 0,0,0,0 },
+            { 0,0,1,1 },
+            { 0,1,1,0 },
+            { 0,0,0,0 }
+        },
+        {
+            { 0,0,0,0 },
+            { 0,1,0,0 },
+            { 0,1,1,0 },
+            { 0,0,1,0 }
+        },
+        {
+            { 0,0,0,0 },
+            { 0,1,1,0 },
+            { 1,1,0,0 },
+            { 0,0,0,0 }
+        }
+        ,{
+            { 0,1,0,0 },
+            { 0,1,1,0 },
+            { 0,0,1,0 },
+            { 0,0,0,0 }
+        }
+    },
+        { //7-z 반대
+        {
+            { 0,0,0,0 },
+            { 1,1,0,0 },
+            { 0,1,1,0 },
+            { 0,0,0,0 }
+        },
+        {
+            { 0,0,1,0 },
+            { 0,1,1,0 },
+            { 0,1,0,0 },
+            { 0,0,0,0 }
+        },
+        {
+            { 0,0,0,0 },
+            { 0,1,1,0 },
+            { 0,0,1,1 },
+            { 0,0,0,0 }
+        }
+        ,{
+            { 0,0,0,0 },
+            { 0,0,1,0 },
+            { 0,1,1,0 },
+            { 0,1,0,0 }
+        }
+        }
 
 };
 
@@ -209,24 +314,54 @@ void make_background()
         {
             if (background[j][i] >= 1)
             {
-                if (i > 0 && i < 11 && j>0 && j < 21 && background[j][i] == 1)
-                {
-                    setcolor(4, 0);
-                    gotoxy(i, j);
-                    printf("*");
-                }
-                else if (i > 0 && i < 11 && j>0 && j < 21 && background[j][i] == 2)
-                {
-                    setcolor(9, 0);
-                    gotoxy(i, j);
-                    printf("*");
-                }
-                else if (i > 0 && i < 11 && j>0 && j < 21 && background[j][i] == 3)
-                {
-                    setcolor(6, 0);
-                    gotoxy(i, j);
-                    printf("*");
-                }
+                if (i > 0 && i < 11 && j>0 && j < 21)
+                        {
+                            setcolor(background[j][i], 0);
+                            gotoxy(i, j);
+                            printf("*");
+                        }
+            //    if (i > 0 && i < 11 && j>0 && j < 21 && background[j][i] == 1)
+            //    {
+            //        setcolor(4, 0);
+            //        gotoxy(i, j);
+            //        printf("*");
+            //    }
+            //    else if (i > 0 && i < 11 && j>0 && j < 21 && background[j][i] == 2)
+            //    {
+            //        setcolor(9, 0);
+            //        gotoxy(i, j);
+            //        printf("*");
+            //    }
+            //    else if (i > 0 && i < 11 && j>0 && j < 21 && background[j][i] == 3)
+            //    {
+            //        setcolor(2, 0);
+            //        gotoxy(i, j);
+            //        printf("*");
+            //    }
+            //    else if (i > 0 && i < 11 && j>0 && j < 21 && background[j][i] == 4)
+            //    {
+            //        setcolor(6, 0);
+            //        gotoxy(i, j);
+            //        printf("*");
+            //    }
+            //    else if (i > 0 && i < 11 && j>0 && j < 21 && background[j][i] == 5)
+            //    {
+            //        setcolor(13, 0);
+            //        gotoxy(i, j);
+            //        printf("*");
+            //    }
+            //    else if (i > 0 && i < 11 && j>0 && j < 21 && background[j][i] == 6)
+            //    {
+            //        setcolor(14, 0);
+            //        gotoxy(i, j);
+            //        printf("*");
+            //    }
+            //    else if (i > 0 && i < 11 && j>0 && j < 21 && background[j][i] == 7)
+            //    {
+            //        setcolor(11, 0);
+            //        gotoxy(i, j);
+            //        printf("*");
+            //    }
                 else
                 {
                     setcolor(7, 0);
@@ -250,31 +385,63 @@ void make_background_value()
     {
         for (int i = 0; i < 12; i++)
         {
-            if (background[j][i] >= 1 )
-                if (i > 0 && i < 11 && j>0 && j < 21 && background[j][i] == 1)
+            if (background[j][i] >= 1)
+            {
+                if (i > 0 && i < 11 && j>0 && j < 21)
                 {
-                    setcolor(4, 0);
+                    setcolor(background[j][i], 0);
                     gotoxy(i + 15, j);
                     printf("1");
                 }
-                else if (i > 0 && i < 11 && j>0 && j < 21 && background[j][i] == 2)
-                {
-                    setcolor(9, 0);
-                    gotoxy(i + 15, j);
-                    printf("1");
-                }
-                else if (i > 0 && i < 11 && j>0 && j < 21 && background[j][i] == 3)
-                {
-                    setcolor(6, 0);
-                    gotoxy(i + 15, j);
-                    printf("1");
-                }
-                else
-                {
-                    setcolor(7, 0);
-                    gotoxy(i + 15, j);
-                    printf("1");
-                }
+            }
+                //if (i > 0 && i < 11 && j>0 && j < 21 && background[j][i] == 1)
+                //{
+                //    setcolor(4, 0);
+                //    gotoxy(i + 15, j);
+                //    printf("1");
+                //}
+                //else if (i > 0 && i < 11 && j>0 && j < 21 && background[j][i] == 2)
+                //{
+                //    setcolor(9, 0);
+                //    gotoxy(i + 15, j);
+                //    printf("1");
+                //}
+                //else if (i > 0 && i < 11 && j>0 && j < 21 && background[j][i] == 3)
+                //{
+                //    setcolor(2, 0);
+                //    gotoxy(i + 15, j);
+                //    printf("1");
+                //}
+                //else if (i > 0 && i < 11 && j>0 && j < 21 && background[j][i] == 4)
+                //{
+                //    setcolor(6, 0);
+                //    gotoxy(i + 15, j);
+                //    printf("1");
+                //}
+                //else if (i > 0 && i < 11 && j>0 && j < 21 && background[j][i] == 5)
+                //{
+                //    setcolor(13, 0);
+                //    gotoxy(i + 15, j);
+                //    printf("1");
+                //}
+                //else if (i > 0 && i < 11 && j>0 && j < 21 && background[j][i] == 6)
+                //{
+                //    setcolor(14, 0);
+                //    gotoxy(i + 15, j);
+                //    printf("1");
+                //}
+                //else if (i > 0 && i < 11 && j>0 && j < 21 && background[j][i] == 7)
+                //{
+                //    setcolor(11, 0);
+                //    gotoxy(i + 15, j);
+                //    printf("1");
+                //}
+                //else
+                //{
+                //    setcolor(7, 0);
+                //    gotoxy(i + 15, j);
+                //    printf("1");
+                //}
             else
             {
                 setcolor(7, 0);
@@ -291,47 +458,87 @@ void make_block(int x, int y)
     {
         for (int i = 0; i < 4; i++)
         {
-            if (which_block == 0)
+
+            if (block[which_block][rotate][j][i] == 1)
             {
-
-                if (block[which_block][rotate][j][i] == 1)
-                {
-                    gotoxy(i + x, j + y);
-                    setcolor(4, 0);
-                    printf("*");
-                }
+                gotoxy(i + x, j + y);
+                setcolor(color_array[which_block],0);
+                printf("*");
             }
+        }
+    }
+}
 
-            else if (which_block == 1)
-            {
+            //else if (which_block == 1)
+            //{
 
-                if (block[which_block][rotate][j][i] == 1)
-                {
-                    gotoxy(i + x, j + y);
-                    setcolor(9, 0);
-                    printf("*");
-                }
-            }
+            //    if (block[which_block][rotate][j][i] == 1)
+            //    {
+            //        gotoxy(i + x, j + y);
+            //        setcolor(9, 0);
+            //        printf("*");
+            //    }
+            //}
 
-            else if (which_block == 2)
-            {
+            //else if (which_block == 2)
+            //{
 
-                if (block[which_block][rotate][j][i] == 1)
-                {
-                    gotoxy(i + x, j + y);
-                    setcolor(6, 0);
-                    printf("*");
-                }
-            }
+            //    if (block[which_block][rotate][j][i] == 1)
+            //    {
+            //        gotoxy(i + x, j + y);
+            //        setcolor(2, 0);
+            //        printf("*");
+            //    }
+            //}
+            //else if (which_block == 3)
+            //{
+
+            //    if (block[which_block][rotate][j][i] == 1)
+            //    {
+            //        gotoxy(i + x, j + y);
+            //        setcolor(6, 0);
+            //        printf("*");
+            //    }
+            //}
+            //else if (which_block == 4)
+            //{
+
+            //    if (block[which_block][rotate][j][i] == 1)
+            //    {
+            //        gotoxy(i + x, j + y);
+            //        setcolor(13, 0);
+            //        printf("*");
+            //    }
+            //}
+            //else if (which_block == 5)
+            //{
+
+            //    if (block[which_block][rotate][j][i] == 1)
+            //    {
+            //        gotoxy(i + x, j + y);
+            //        setcolor(14, 0);
+            //        printf("*");
+            //    }
+            //}
+            //else if (which_block == 6)
+            //{
+
+            //    if (block[which_block][rotate][j][i] == 1)
+            //    {
+            //        gotoxy(i + x, j + y);
+            //        setcolor(11, 0);
+            //        printf("*");
+            //    }
+            //}
 
             //else if (block[which_block][rotate][j][i] == 0)
             //{
             //    gotoxy(i+x, j+y);
             //    printf("-");
             //}
-        }
-    }
-}
+//        }
+//    }
+//}
 
 //void func()
 //gotoxy(0, 0);
@@ -389,15 +596,18 @@ void delete_block(int x, int y)
                 setcolor(7, 0);
                 printf("-");
             }
+        }
+    }
+}
 
             //else if (block[which_block][rotate][j][i] == 0)
             //{
             //    gotoxy(i+x, j+y);
             //    printf("-");
             //}
-        }
-    }
-}
+//        }
+//    }
+//}
 
 int overlap_check(int x, int y)
 {
@@ -464,19 +674,35 @@ void insert_block(int x, int y)
         {
             if (block[which_block][rotate][j][i] == 1)
             {
-
-                if (which_block == 0)
-                {
-                    background[j + y][i + x] = 1;
-                }
-                else if (which_block == 1)
-                {
-                    background[j + y][i + x] = 2;
-                }
-                else if (which_block == 2)
-                {
-                    background[j + y][i + x] = 3;
-                }
+                background[j + y][i + x] = color_array[which_block];
+                //if (which_block == 0)
+                //{
+                //    background[j + y][i + x] = 1;
+                //}
+                //else if (which_block == 1)
+                //{
+                //    background[j + y][i + x] = 2;
+                //}
+                //else if (which_block == 2)
+                //{
+                //    background[j + y][i + x] = 3;
+                //}
+                //else if (which_block == 3)
+                //{
+                //    background[j + y][i + x] = 4;
+                //}
+                //else if (which_block == 4)
+                //{
+                //    background[j + y][i + x] = 5;
+                //}
+                //else if (which_block == 5)
+                //{
+                //    background[j + y][i + x] = 6;
+                //}
+                //else if (which_block == 6)
+                //{
+                //    background[j + y][i + x] = 7;
+                //}
                 background_value[j + y][i + x] = 1;
             }
         }
