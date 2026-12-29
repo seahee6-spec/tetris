@@ -26,6 +26,8 @@ int rotate = 0;
 int which_block = 0;
 const int block_number_cpunting = 7;
 char color_array[block_number_cpunting] = {4,9,2,5,6,3,8};
+int total_score = 0;
+int preview_block_num = 1;
 
 char background[22][12] =
 {
@@ -391,6 +393,12 @@ void make_background_value()
                 {
                     setcolor(background[j][i], 0);
                     gotoxy(i + 15, j);
+                    printf("%d", background[j][i]);
+                }
+                else
+                {
+                    setcolor(7, 0);
+                    gotoxy(i + 15, j);
                     printf("1");
                 }
             }
@@ -709,6 +717,36 @@ void insert_block(int x, int y)
     }
 }
 
+void caculate_score(int score)
+{
+
+    gotoxy(0, 25);
+    printf("Total Score =%d", score);
+
+}
+
+void preview_block()
+{
+    for (int j = 0; j < 4; j++)
+    {
+        for (int i = 0; i < 4; i++)
+        {
+
+            if (block[preview_block_num][rotate][j][i] == 1)
+            {
+                gotoxy( i + 30, j + 0);
+                setcolor(color_array[preview_block_num], 0);
+                printf("*");
+            }
+            else
+            {
+                gotoxy(i + 30, j + 0);
+                setcolor(7, 0);
+                printf("-");
+            }
+        }
+    }
+}
 void line_check(int line_num)
 {
     int block_number_in_line = 0;
@@ -732,8 +770,13 @@ void line_check(int line_num)
         }
         make_background();
         make_background_value();
+        //--------------------------
+        //점수 계산
+        total_score += 10;
+        caculate_score(total_score);
     }
 }
+
 
 void main()
 {
@@ -750,6 +793,9 @@ void main()
     //}
 
     make_background();
+    make_background_value();
+    caculate_score(total_score);
+    preview_block();
     int count = 0;
     while (1)
     {
@@ -833,6 +879,12 @@ void main()
             {
                 insert_block(x, y);
                 make_background_value();
+                preview_block_num++;
+                if (preview_block_num == 7)
+                {
+                    preview_block_num = 0;
+                }
+                preview_block();
 
                 for (int i = 1; i < 21; i++)
                 {
