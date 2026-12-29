@@ -592,6 +592,39 @@ void make_block(int x, int y)
 //    Sleep(300);
 //}
 
+void make_ghost_block(int x, int y)
+{
+    for (int j = 0; j < 4; j++)
+    {
+        for (int i = 0; i < 4; i++)
+        {
+            if (block[which_block][rotate][j][i] == 1 && background[j + y][i + x] == 0)
+            {
+                gotoxy(i + x, j + y);
+                setcolor(14, 0);
+                printf("*");
+            }
+        }
+    }
+}
+
+void delete_ghost_block(int x, int y)
+{
+    for (int j = 0; j < 4; j++)
+    {
+        for (int i = 0; i < 4; i++)
+        {
+            if (block[which_block][rotate][j][i] == 1 &&
+                background[j + y][i + x] == 0)
+            {
+                gotoxy(i + x, j + y);
+                setcolor(7, 0);
+                printf("-");
+            }
+        }
+    }
+}
+
 void delete_block(int x, int y)
 {
     for (int j = 0; j < 4; j++)
@@ -776,7 +809,47 @@ void line_check(int line_num)
         caculate_score(total_score);
     }
 }
+char temp_background_line[10] = { 1,1,0,1,1,1,0,1,1,0 };
 
+void insert_line()
+{
+    for (int j = 1; j < 20; j++)
+    {
+        for (int i = 0; i < 10; i++)
+        {
+            background[j][i] = background[j+1][i];
+        }
+    }
+
+    for (int i = 0; i < 10; i++)
+    {
+        background[20][i] = temp_background_line[i];
+    }
+    make_background();
+    make_background_value();
+     
+}
+
+
+void ghost_block()
+{
+    int overlap_check_for_ghost = 1;
+
+    while (1)
+    {
+        int overlap_count = overlap_check(x, y + overlap_check_for_ghost);
+
+        if (overlap_count == 0)
+        {
+            overlap_check_for_ghost++;
+        }
+        else
+        {
+            make_ghost_block(x, y + overlap_check_for_ghost - 1);
+            break;
+        }
+    }
+}
 
 void main()
 {
@@ -811,7 +884,9 @@ void main()
                 {
                     delete_block(x, y);
                     x--;
+                    make_background();
                     make_block(x, y);
+                    ghost_block();
                 }
             }
             else if (key == 'd')
@@ -821,7 +896,9 @@ void main()
                 {
                     delete_block(x, y);
                     x++;
+                    make_background();
                     make_block(x, y);
+                    ghost_block();
                 }
             }
             else if (key == 's')
@@ -831,7 +908,9 @@ void main()
                 {
                     delete_block(x, y);
                     y++;
+                    make_background();
                     make_block(x, y);
+                    ghost_block();
                 }
             }
             else if (key == 'w')
@@ -843,6 +922,26 @@ void main()
                 //    y++;
                 //    make_block(x, y);
                 //}
+            }
+            else if (key == ' ')
+            {
+                while (1)
+                {
+                    int overlap_count = overlap_check(x, y + 1); // 임시로 아래쪽(y+1)을 overlap 이 있는지 체크한다.
+                    if (overlap_count == 0) // 아래쪽이 overlap 이 없을 때 블락을 지우고 그린다.
+                    {
+                        delete_block(x, y);
+                        make_background();
+                        y++;
+                        make_block(x, y);
+
+                    }
+                    else
+                    {
+                        break;
+                    }
+                    Sleep(10);
+                }
             }
             else if (key == 'r')
             {
@@ -856,11 +955,15 @@ void main()
                     {
                         rotate = 0;
                     }
+                    make_background();
                     make_block(x, y);
+                    ghost_block();
                 }
             }
-
-
+            else if (key == 'i')
+            {
+                insert_line();
+            }
 
         }
 
@@ -873,7 +976,9 @@ void main()
             {
                 delete_block(x, y);
                 y++;
+                make_background();
                 make_block(x, y);
+                ghost_block();
             }
             else // 블락이 바닥에 닿았을 때 블락을 새로 내린다.
             {
